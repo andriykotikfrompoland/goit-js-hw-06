@@ -11,7 +11,11 @@ class Storage {
     return this.#items.push(newItem);
   }
   removeItem(itemToRemove) {
-    return this.#items.splice(this.#items.indexOf(itemToRemove), 1);
+    const itemIndex = this.#items.indexOf(itemToRemove);
+
+    if (itemIndex !== -1) {
+      this.#items.splice(itemIndex, 1);
+    }
   }
 }
 
